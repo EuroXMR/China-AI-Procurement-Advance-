@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy site/ to Cloudflare Pages project `southern-phosphor`.
+"""Deploy site/ to Cloudflare Pages project `australgreen` (override with CF_PAGES_PROJECT).
 
 The cloud session's proxy injects the Cloudflare API token on api.cloudflare.com and
 overwrites the JWT that Pages' asset-upload endpoints need, so `wrangler pages deploy`
@@ -10,7 +10,7 @@ Usage: python3 scripts/deploy_pages.py   (needs curl and the proxy-injected toke
 import base64, json, mimetypes, os, subprocess, tempfile
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'site')
-PROJECT = 'southern-phosphor'
+PROJECT = os.environ.get('CF_PAGES_PROJECT', 'australgreen')
 files = {}
 for d, _, fs in os.walk(ROOT):
     for f in fs:
