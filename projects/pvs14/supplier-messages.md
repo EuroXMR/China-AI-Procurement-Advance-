@@ -1,7 +1,7 @@
 # PVS-14 Gen 2+ FOM 1600+: opening messages for the supplier chats
 
 Paste each message into the supplier's Alibaba / Made-in-China chat for the listing named. Short on purpose, because chat replies come faster than email.
-Sender: Santiago Puig Asensio, International Sourcing Lead, Phosphor Australia (sourcing@xmrseal.com).
+Sender: {{name}}, {{title}}, {{brand}} ({{email}}) — from config/profile.json.
 
 Email drafts are already in Gmail for: **Argus** (internationalsales@ / info@argusnvs.com) and **JPNV** (bobzhang@jpnv.com.cn / jpnvinfo@gmail.com).
 
@@ -12,7 +12,7 @@ Email drafts are already in Gmail for: **Argus** (internationalsales@ / info@arg
 > Hello. We are evaluating manufacturers for the Australian market. Please quote your best price for 1 complete evaluation unit of this monocular: Gen 2+ tube, FOM 1600 or higher, white or green phosphor. Cosmetic blemishes in zones 2/3 are acceptable if zone 1 is clean, so please quote a blemished tube if you have one.
 > Please also send: the tube test sheet for the actual unit (FOM, SNR, resolution, EBI, blemish map), tube maker/model, kit contents, price EXW and DAP Australia, lead time, warranty, and price breaks for 5/10/20 units. Please confirm you can export it as a civilian commercial product directly from mainland China.
 > If the sample meets our requirements and terms are competitive, we may consider a larger order.
-> Santiago Puig Asensio, Phosphor Australia, sourcing@xmrseal.com
+> {{name}}, {{brand}}, {{email}}
 
 ## Supplier-specific first lines (put before the shared message)
 

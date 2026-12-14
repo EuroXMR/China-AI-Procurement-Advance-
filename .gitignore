@@ -1,0 +1,8 @@
+config/profile.json
+.env*
+.dev.vars*
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
+projects/zz-*/

@@ -1,0 +1,7 @@
+supplier,spec,matches_spec,incoterm,currency,sample_price,unit_price,qty,freight,moq,lead_time,conditions,status,source,date
+Tianjin Argus,PVS-14 NNVT Gen2+ FOM1600+ P45,yes,,USD,,1949,1,,1,,listing price,listing,argusnvs.com,2026-12-13
+Shenzhen Jinsu Guangyan,Gen2+ FOM1600 P45 auto-gated,yes,,USD,,1509,1,,1,,listing price; verify test sheet,listing,made-in-china,2026-12-13
+Yunnan Yuanjin Optical,Super Gen2+ (FOM not stated),partial,,USD,,1499,1,,1,,FOM unconfirmed,listing,alibaba,2026-12-13
+Nanjing Cuinfi Photonics,Gen2+ FOM1200-1600,partial,,USD,1699,1669,1,,1,,51-57 lp/mm seems low for 1600,listing,alibaba,2026-12-13
+Shaanxi Ireeda,Gen2+/Gen3 FOM1600-2200,yes,,USD,,1799,2,,2,,MOQ 2,listing,alibaba,2026-12-13
+Nanyang Lindu Optics,LD-NVM1440 FOM1800-2000 WP,yes,,USD,1969,1969,1,,1,,FOM ~2000 option,listing,alibaba,2026-12-13

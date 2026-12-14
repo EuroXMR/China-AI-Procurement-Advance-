@@ -1,0 +1,14 @@
+{
+  "_note": "Copy to config/profile.json (git-ignored) and fill in. Used to sign supplier messages and brand project sites.",
+  "name": "Your Full Name",
+  "title": "International Sourcing Lead",
+  "brand": "Your Project Brand",
+  "legal_entity": "Your registered business name, or empty if trading as an individual",
+  "abn_or_tax_id": "",
+  "email": "sourcing@yourdomain.com",
+  "website": "https://yourbrand.pages.dev",
+  "destination_country": "AU",
+  "destination_city": "Perth",
+  "currency": "AUD",
+  "language_for_reports": "es"
+}

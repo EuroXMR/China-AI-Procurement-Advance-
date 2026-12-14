@@ -1,0 +1,9 @@
+{
+  "slug": "pvs14",
+  "product": "Complete PVS-14-type night vision monocular, Gen 2+ tube, FOM >=1600 (FOM ~2000 option), cosmetic blemishes accepted in zones 2/3, zone 1 clean",
+  "destination": "AU",
+  "created": "2026-12-13",
+  "rules": {"fx": 1.55, "duty_rate": 0.0, "vat_rate": 0.10, "threshold": 1000.0, "broker_fee": 0.0, "processing_charge": 0.0},
+  "_rules_note": "HS 9005.80 duty Free into Australia; fx = AUD per USD, refresh before comparing; add broker fee once known.",
+  "site": {"project": "phosphoraustralia", "url": "https://phosphoraustralia.pages.dev"}
+}
