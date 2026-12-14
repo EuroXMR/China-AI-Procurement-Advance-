@@ -52,3 +52,7 @@ Marketplace sites block cloud servers and need your login, so marketplace chat r
 ```bash
 python3 -m unittest discover tests
 ```
+
+## Without the Workflow tool
+
+`/source` uses the saved `sourcing-sweep` workflow when the Workflow tool is available. Without it, Claude runs the same four research tracks (marketplaces, direct factories, benchmarks, compliance) as parallel subagents and verifies the shortlist afterwards. The result is the same files; only the speed differs.

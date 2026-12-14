@@ -52,9 +52,23 @@ const [mkt, fac, bench, comp] = await parallel([
 ])
 
 const all = [...(mkt?.suppliers || []), ...(fac?.suppliers || [])]
-const seen = new Set()
-const cands = all.filter(s => { const k = (s.name || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 24); if (!k || seen.has(k)) return false; seen.add(k); return true })
-log(`${cands.length} unique supplier candidates`)
+// Dedup: same supplier = same normalised name AND same site host (two shops can share a name prefix).
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return '' } }
+const byKey = new Map()
+let merged = 0
+for (const s of all) {
+  const n = (s.name || '').toLowerCase().replace(/[^a-z0-9]/g, '')
+  if (!n) continue
+  const k = n + '|' + host(s.url)
+  const prev = byKey.get(k)
+  if (!prev) { byKey.set(k, { ...s }); continue }
+  merged++
+  const contacts = new Set([prev.contact_email_or_channel, s.contact_email_or_channel].filter(Boolean))
+  prev.contact_email_or_channel = [...contacts].join('; ')
+  for (const [f, v] of Object.entries(s)) if (v && !prev[f]) prev[f] = v
+}
+const cands = [...byKey.values()]
+log(`${cands.length} unique supplier candidates (${merged} duplicates merged)`)
 
 phase('Verify')
 const VERDICTS = { type: 'object', properties: { verdicts: { type: 'array', items: { type: 'object', properties: {
@@ -68,7 +82,8 @@ const verified = await parallel([cands.slice(0, half), cands.slice(half)].filter
 const verdicts = verified.filter(Boolean).flatMap(v => v.verdicts)
 
 phase('Synthesize')
-const pack = await agent(`${PRODUCT}\n\nYou are the procurement lead. Using ONLY the data below, write a concise procurement pack in markdown:\n1. SHORTLIST of the 10-15 most viable suppliers, ranked: Supplier | Platform/URL | Type | Spec claim | Price seen | MOQ | Contact | Why shortlisted. Then one line on excluded/deprioritised ones and why.\n2. PRICE BENCHMARK and TARGETS: opening offer, realistic target and internal ceiling for the sample (product only), and how landed cost is built (freight, duty, VAT/GST, broker).\n3. COMPLIANCE: 4-6 bullets and how they change supplier selection.\n4. ALIBABA RFQ (Post Buying Request) ready to paste: product name, quantity, detailed requirement, list of what to provide (manufacturer status, test/spec data for the actual unit, price EXW and DAP separately, price breaks, lead time, warranty, payment terms, lawful-export confirmation). No budget, no commitment; end with "If the sample meets our requirements and the commercial terms are competitive, we may consider a larger order."\n5. OPENING EMAIL template with {{supplier}}, {{name}}, {{title}}, {{brand}}, {{email}}, {{website}} placeholders.\n6. NEGOTIATION LEVERS specific to this product, using only genuine data.\nAll prices are "seen in listings", not quotes. Invent nothing.\n\nSUPPLIERS:\n${JSON.stringify(cands)}\n\nVERDICTS:\n${JSON.stringify(verdicts)}\n\nBENCHMARKS:\n${JSON.stringify(bench)}\n\nCOMPLIANCE:\n${JSON.stringify(comp)}`,
+const pack = await agent(`${PRODUCT}\n\nYou are the procurement lead. Using ONLY the data below, write a concise procurement pack in markdown:\n1. SHORTLIST of the 10-15 most viable suppliers, ranked: Supplier | Platform/URL | Type | Spec claim | Price seen | MOQ | Contact | Why shortlisted. Then one line on excluded/deprioritised ones and why.\n2. PRICE BENCHMARK: what the market shows, and how landed cost is built (freight, duty, VAT/GST, broker). Do NOT put targets here.\n3. COMPLIANCE: 4-6 bullets and how they change supplier selection.\n4. ALIBABA RFQ (Post Buying Request) ready to paste: product name, quantity, detailed requirement, list of what to provide (manufacturer status, test/spec data for the actual unit, price EXW and DAP separately, price breaks, lead time, warranty, payment terms, lawful-export confirmation). No budget, no commitment; end with "If the sample meets our requirements and the commercial terms are competitive, we may consider a larger order."\n5. OPENING EMAIL template with {{supplier}}, {{name}}, {{title}}, {{brand}}, {{email}}, {{website}} placeholders.\n6. NEGOTIATION LEVERS specific to this product, using only genuine data.\nAll prices are "seen in listings", not quotes. Invent nothing.\n\nAfter section 6, write a line containing exactly <!-- INTERNAL --> and then an INTERNAL TARGETS section: opening offer, realistic target and walk-away ceiling for the sample (product only), with reasoning. That part is stored privately and never shown to suppliers.\n\nSUPPLIERS:\n${JSON.stringify(cands)}\n\nVERDICTS:\n${JSON.stringify(verdicts)}\n\nBENCHMARKS:\n${JSON.stringify(bench)}\n\nCOMPLIANCE:\n${JSON.stringify(comp)}`,
   { label: 'synthesize', phase: 'Synthesize' })
 
-return { pack, suppliers: cands, verdicts, bench, comp }
+const [publicPack, internal = ''] = String(pack || '').split('<!-- INTERNAL -->')
+return { pack: publicPack.trim(), internal: internal.trim(), suppliers: cands, verdicts, bench, comp }

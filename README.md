@@ -22,7 +22,7 @@ You stay the decision-maker. The agent never orders, pays, accepts a quote, depl
 ## Quick start
 
 1. Open this repository in Claude Code: on the web at claude.ai/code, in the desktop app, or with `claude` in a clone.
-2. `cp config/profile.example.json config/profile.json` and fill in your identity. The file is git-ignored.
+2. `cp config/profile.example.json config/profile.json` and fill in your identity. The file is git-ignored, and so are your own `projects/<slug>/` folders (add one with `git add -f` if you want it in your fork). Internal targets go in `projects/<slug>/internal.md`, which is never committed.
 3. Connect Gmail (claude.ai → Settings → Connectors). The other integrations are optional; see **[docs/SETUP.md](docs/SETUP.md)**.
 4. Type:
    ```
@@ -42,7 +42,7 @@ You stay the decision-maker. The agent never orders, pays, accepts a quote, depl
 | `tools/new_project.py` | Scaffolds `projects/<slug>/` with `brief.md`, `quotes.csv` and `project.json`. |
 | `tools/deploy_pages.py` | Deploys a static site to Cloudflare Pages, including from cloud sessions where `wrangler` can't. |
 | `templates/` | Supplier message templates and a full-bleed editorial site template. |
-| `projects/pvs14/` | A worked example: a night-vision monocular sourcing project with shortlist, benchmarks, compliance, RFQ, messages and a live site. |
+| `projects/pvs14/` | A worked example: a night-vision monocular sourcing project with shortlist, benchmarks, compliance, RFQ, messages and a live site. Its brand and site belong to the author: use it as a reference, not as your identity. `/status` skips it (`"example": true`). |
 | `tests/` | `python3 -m unittest discover tests` |
 
 ## Landed cost in one line

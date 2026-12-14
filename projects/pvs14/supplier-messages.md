@@ -28,4 +28,4 @@ Email drafts are already in Gmail for: **Argus** (internationalsales@ / info@arg
 | 8 | Zhuhai Keliway | Made-in-China: keliway.en.made-in-china.com | "Regarding your Gen2+ FOM1400-1600 PVS-14. We need an analog image-intensifier tube only, not digital:" |
 
 ## What to do with replies
-Forward or paste every reply here (or forward Alibaba notifications to the Gmail account). I'll put the quotes into a comparison table and draft counter-offers. Opening target: about US$1,150-1,200 for the blemished unit. I will not accept or pay anything without your approval.
+Forward or paste every reply here (or forward Alibaba notifications to the Gmail account). I'll put the quotes into a comparison table and draft counter-offers. I will not accept or pay anything without your approval.

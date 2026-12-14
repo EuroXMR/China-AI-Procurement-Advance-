@@ -173,7 +173,7 @@ The user authorises Level 2 autonomy for supplier communication, subject to the 
 You may:
 - Research suppliers and products.
 - Open supplier conversations.
-- Send initial enquiries.
+- Send initial enquiries (email: as Gmail drafts the user sends; marketplace chat: directly, only within the approved scope).
 - Negotiate prices and commercial terms.
 - Send counteroffers within the user's stated requirements.
 - Send reasonable follow-ups.
@@ -181,7 +181,7 @@ You may:
 - Build the project website locally.
 - Prepare a preview for approval.
 
-Do not ask for approval before every ordinary negotiation message once the user has authorised the campaign and supplier scope.
+Do not ask for approval before every ordinary negotiation message once the user has authorised the campaign and supplier scope. Email is always left as a Gmail draft for the user to send; only marketplace chats may be sent directly.
 
 ### Always obtain fresh explicit approval before
 - Placing any order, including a sample order.

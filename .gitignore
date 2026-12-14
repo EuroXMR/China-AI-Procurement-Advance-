@@ -6,3 +6,9 @@ node_modules/
 __pycache__/
 *.pyc
 projects/zz-*/
+.claude/settings.local.json
+CLAUDE.local.md
+projects/*/internal.md
+# Your own projects stay private by default; only the example is tracked.
+projects/*
+!projects/pvs14/

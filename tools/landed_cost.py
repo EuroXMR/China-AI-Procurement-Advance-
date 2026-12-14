@@ -64,24 +64,46 @@ class Result:
     notes: list
 
 
+KNOWN_TERMS = {"EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"}
+FREIGHT_INCLUDED = {"CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"}
+
+
 def landed_cost(o: Offer, r: Rules) -> Result:
+    """For C and D terms the price already includes freight. Enter the included freight and
+    insurance (if known) in `freight`/`insurance`: they are taken out of the customs value
+    (Australia values goods FOB) and not added a second time."""
     notes = []
-    inc = o.incoterm.upper()
-    goods = o.unit_price * o.qty + o.extras
+    inc = (o.incoterm or "FOB").strip().upper()
+    if inc not in KNOWN_TERMS:
+        notes.append(f"Unknown incoterm '{o.incoterm}': treated as FOB.")
+        inc = "FOB"
+    price = o.unit_price * o.qty + o.extras
+    freight_ins = o.freight + o.insurance
     if inc == "EXW":
-        goods += o.origin_charges
+        price += o.origin_charges
         if not o.origin_charges:
             notes.append("EXW quote with no origin charges entered: real cost is higher.")
-    freight_ins = o.freight + o.insurance
-    if inc in ("CIF", "CFR", "DAP", "DDP") and freight_ins == 0:
-        notes.append(f"{inc}: freight is included in the price, so customs value is overstated by the freight share.")
-    if inc == "DDP":
-        notes.append("DDP: supplier claims to pay duty/GST. Confirm they lodge the declaration correctly, because the importer stays liable.")
+    elif inc in ("FCA", "FAS"):
+        notes.append(f"{inc}: origin port charges may still apply.")
+
+    if inc in FREIGHT_INCLUDED:
+        goods = price - freight_ins          # FOB-equivalent goods value
+        paid = price                         # freight already inside the price
+        if freight_ins == 0:
+            notes.append(f"{inc}: enter the included freight to exclude it from customs value; customs value is overstated.")
+    else:
+        goods = price
+        paid = price + freight_ins
+        if freight_ins == 0:
+            notes.append("No international freight entered: landed cost excludes freight.")
 
     customs_value = goods * r.fx
     fi = freight_ins * r.fx
     formal = customs_value > r.threshold
-    if formal and inc != "DDP":
+    if inc == "DDP":
+        duty = vat = charges = 0.0
+        notes.append("DDP: supplier claims to pay duty/GST. Confirm they lodge the declaration correctly, because the importer stays liable.")
+    elif formal:
         duty = customs_value * r.duty_rate
         vat = (customs_value + duty + fi) * r.vat_rate
         charges = r.broker_fee + r.processing_charge
@@ -89,11 +111,10 @@ def landed_cost(o: Offer, r: Rules) -> Result:
             notes.append("Formal entry needed (above threshold): add broker fee and processing charge for a true figure.")
     else:
         duty = vat = charges = 0.0
-        if not formal:
-            notes.append("At or below the low-value threshold: no border duty/GST, but the seller may charge GST.")
+        notes.append("At or below the low-value threshold: no border duty/GST, but the seller may charge GST.")
 
-    pay = (goods + freight_ins) * r.fx * o.payment_fee_pct
-    total = customs_value + fi + duty + vat + charges + pay
+    pay = paid * r.fx * o.payment_fee_pct
+    total = paid * r.fx + duty + vat + charges + pay
     ex_vat = total - (vat if r.vat_reclaimable else 0.0)
     return Result(
         goods=round(goods, 2), customs_value=round(customs_value, 2), freight_insurance=round(fi, 2),

@@ -2,9 +2,12 @@
 description: Draft the next negotiation move for each live supplier using only genuine leverage
 argument-hint: <project slug> [supplier]
 ---
-For project `projects/$ARGUMENTS`:
+The first word of the arguments is the project slug (`$1`); any further words are a supplier name to limit the run to.
 
-1. Read `quotes.csv`, the `brief.md` log and the benchmarks and targets in `procurement-pack.md`.
+For project `projects/$1`:
+
+0. **Precondition:** read the "Approved supplier scope" in `brief.md`. If it is empty, or a supplier is marked pending, stop for that supplier and ask the user to approve the scope (CLAUDE.md §7).
+1. Read `quotes.csv`, the `brief.md` log and the benchmarks in `procurement-pack.md`, and the internal targets in `internal.md` if it exists.
 2. For each live supplier, choose **one** clear commercial request (CLAUDE.md §2, §4):
    - Counteroffer toward the target.
    - Sample at factory cost, or a sample fee credited against a qualifying order.
